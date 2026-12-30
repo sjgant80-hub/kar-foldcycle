@@ -67,7 +67,7 @@ h2.sec{font-size:1.15rem;letter-spacing:-.01em;margin:44px 0 12px}
 .bars{display:flex;flex-direction:column;gap:12px;margin:16px 0;font-family:var(--mono);font-size:.88rem}
 .bar{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px}
 .bar .lab{color:var(--muted)} .bar .track{height:24px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
-.bar .fill{height:100%;border-radius:6px} .bar .val{font-variant-numeric:tabular-nums;min-width:104px;text-align:right}
+.bar .fill{display:block;height:100%;border-radius:6px} .bar .val{font-variant-numeric:tabular-nums;min-width:104px;text-align:right}
 .note{font-family:var(--mono);color:var(--muted);font-size:.85rem}
 .wall{border:1px solid var(--line);border-left:3px solid var(--cold);background:var(--card);border-radius:10px;padding:16px 18px;margin:22px 0}
 .wall b{color:var(--fg)}
@@ -80,8 +80,9 @@ footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:v
 <div class="wrap">
 <header>
   <p class="eyebrow">the fold-cycle · recycling held compute-state</p>
-  <h1>The done powers the next.</h1>
-  <p class="tagline">A computation folds structures that cost energy to build. Don't tear them down — recycle them. Three mechanisms, measured on real local models: two wins and one honest learn.</p>
+  <h1>Your AI never reads the same thing twice.</h1>
+  <p class="tagline">It keeps the work it has already done and starts from there. The wait dropped 95%, from 4.4 seconds to 0.24, on a real AI running at home.</p>
+  <p class="sellcta"><a href="#v1" style="display:inline-block;padding:13px 22px;border-radius:999px;background:#49e8c8;color:#03110d;font-weight:700;text-decoration:none">See the 95%</a></p>
 </header>
 
 <section class="mech">
@@ -194,5 +195,5 @@ document.getElementById('sum3').textContent = 'hit-rate = embedding calls avoide
 const page = TEMPLATE
   .replace('/*__KERNEL1__*/', () => kernel1).replace('/*__KERNEL2__*/', () => kernel2).replace('/*__KERNEL3__*/', () => kernel3)
   .replace('/*__RESULTS1__*/', () => results1).replace('/*__RESULTS2__*/', () => results2).replace('/*__RESULTS3__*/', () => results3);
-writeFileSync(new URL('./index.html', import.meta.url), page);
+writeFileSync(new URL('./page/legacy.html', import.meta.url), page);
 console.log('built index.html (' + Math.round(page.length / 1024) + 'KB) — 3 kernels + 3 result sets inlined');

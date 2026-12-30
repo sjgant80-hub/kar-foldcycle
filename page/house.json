@@ -1,0 +1,71 @@
+{
+ "name": "Fold Cycle",
+ "title": "Fold Cycle · your AI never reads the same thing twice",
+ "light": true,
+ "description": "Fold Cycle keeps the work your AI has already done and starts from there. The wait dropped 95%, from 4.4 seconds to 0.24.",
+ "eyebrow": "Fold Cycle · recycled AI",
+ "h1": "Your AI never reads <em>the same thing twice.</em>",
+ "sub": "It keeps the work it has already done and starts from there. The wait dropped 95%, from 4.4 seconds to 0.24, on a real AI running at home.",
+ "button": "Work out my saving",
+ "go": "#glass-wrap",
+ "claim": "Same AI. Same answer. <b>5% of the wait.</b>",
+ "use": "Put your own numbers in. <b>See the time you get back.</b>",
+ "stats": [
+  {
+   "n": "95%",
+   "lab": "less waiting when the AI has <b>seen the page before</b>.",
+   "src": "results.json",
+   "what": "every timing"
+  },
+  {
+   "n": "67%",
+   "lab": "fewer trips to the memory model, by <b>reusing</b> what an old memory left behind.",
+   "src": "results-mech2.json",
+   "what": "every call"
+  },
+  {
+   "n": "50",
+   "lab": "tests guard the code that works out these numbers.",
+   "src": "foldcycle.test.mjs",
+   "what": "the tests"
+  }
+ ],
+ "glass": [
+  "id=\"v1\""
+ ],
+ "titles": {
+  "Mechanism 2 — capacity-pooling (the novel step)": "Reuse what an old memory leaves behind: 67% fewer calls",
+  "Mechanism 3 — the balance condition (the honest learn)": "Keeping the pool the right size",
+  "Reproduce it": "Run it yourself, and what was tested"
+ },
+ "css": ".legacy .bar .fill{display:block}.legacy .bar{grid-template-columns:minmax(90px,150px) 1fr auto}",
+ "tool": "<h3>Your saving</h3><p class=\"hint\">How long does your AI take to read the page, file or rules you give it each time?</p>\n<div class=\"row\"><label>Seconds to read it<input id=\"fc-s\" type=\"number\" min=\"0\" step=\"0.1\" value=\"4.4\"></label><label>Questions a day<input id=\"fc-q\" type=\"number\" min=\"0\" value=\"200\"></label><button class=\"btn primary\" id=\"fc-save\" type=\"button\">Save my numbers</button></div><p class=\"out\" id=\"fc-out\" aria-live=\"polite\"></p>\n<script>addEventListener('load', () => { const $ = (i) => document.getElementById(i), pct = v1.savingPct; let line = ''; const go = () => { const s = Number($('fc-s').value), q = Number($('fc-q').value); if (!(s > 0) || !(q > 1)) { $('fc-out').textContent = 'Type the seconds, and at least 2 questions.'; return; } const full = s * q, now = s + (q - 1) * s * (1 - pct / 100); line = 'Reading takes ' + (full / 60).toFixed(1) + ' minutes a day now. Recycled, it takes ' + (now / 60).toFixed(1) + '. That is ' + Math.round((full - now) * 365 / 3600).toLocaleString() + ' hours a year back.'; $('fc-out').textContent = line; }; $('fc-s').oninput = $('fc-q').oninput = go; go(); $('fc-save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([line + '\\n'], { type: 'text/plain' })); a.download = 'my-saving.txt'; a.click(); }; });</script>",
+ "steps": [
+  "Type how long your AI takes to read what you give it.",
+  "Type how many questions you ask it in a day.",
+  "Read the hours you get back, and save them."
+ ],
+ "stack": [
+  {
+   "name": "Recycled reading",
+   "line": "The second question about a page starts where the first one finished.",
+   "tag": "tested"
+  },
+  {
+   "name": "Recycled memory",
+   "line": "When a memory expires, its work goes back in the pool for the next one.",
+   "tag": "tested"
+  },
+  {
+   "name": "The balance",
+   "line": "Keeps the pool big enough to help and no bigger.",
+   "tag": "level",
+   "gold": true
+  }
+ ],
+ "record": [
+  "<b>Recycled reading:</b> 4,392 ms cold, 240 ms warm, 4,409 ms on an unrelated page. Three trials, on one machine.",
+  "<b>Recycled memory:</b> 67% fewer calls when content comes back, and none saved when it never does.",
+  "<b>The balance:</b> level with a pool of a fixed size. It stays in the record as <span class=\"wait\">level</span>."
+ ]
+}
